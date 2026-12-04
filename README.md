@@ -9,7 +9,7 @@ site is plain HTML, CSS, and JavaScript, with no runtime backend.
 python3 -m http.server 4174
 ```
 
-Open `http://127.0.0.1:4174/`. Test at desktop and mobile widths. The language
+Open `http://127.0.0.1:4174/`. Run `sh scripts/check_site.sh` before a pull request. Test at desktop and mobile widths. The language
 switch uses English and Turkish copy in `assets/app.js`; English is the source
 content in `index.html`. Update both when editing visible text.
 
