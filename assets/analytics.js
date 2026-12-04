@@ -46,9 +46,10 @@
     pending.referrerPolicy = 'no-referrer';
     pending.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
     pending.onload = () => {
-      if (pending !== script || saved() !== 'granted' || !eligible()) return stop();
+      if (pending !== script) return;
+      if (saved() !== 'granted' || !eligible()) return stop();
       sent = true;
-      const page = { page_location: origin + location.pathname, page_referrer: 'about:blank', page_title: 'Keyvan Arasteh', ignore_referrer: true };
+      const page = { page_location: origin + location.pathname, page_referrer: 'about:blank', page_title: document.title, ignore_referrer: true };
       const settings = { ...page, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_prefix: prefix, cookie_path: '/', cookie_domain: location.hostname };
       gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
       // The tag configures itself on `js`, so global settings must come first.
