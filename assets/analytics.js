@@ -16,6 +16,7 @@
   // Set once the tag has run in this document. A page visit is counted at most once.
   let configured = false;
   let unsaved = false;
+  let loadFailed = false;
   const saved = () => { try { return localStorage.getItem(key); } catch { return 'unavailable'; } };
 
   function clearCookies() {
@@ -47,7 +48,13 @@
   }
 
   function load() {
-    if (script || configured || !allowed()) return;
+    if (script || !allowed()) return;
+    if (configured) {
+      // Consent was granted again. This visit has already been counted.
+      window[`ga-disable-${id}`] = false;
+      return;
+    }
+    loadFailed = false;
     window[`ga-disable-${id}`] = false;
     window.dataLayer ??= [];
     gtag('consent', 'default', denied);
@@ -58,7 +65,9 @@
     // A failed or superseded request must not block the next attempt.
     pending.onerror = () => {
       pending.remove();
-      if (pending === script) script = undefined;
+      if (pending !== script) return;
+      script = undefined;
+      loadFailed = true;
     };
     pending.onload = () => {
       if (pending !== script) return;
@@ -120,12 +129,17 @@
   // Applies a choice made in another tab, or while this page sat in the back-forward cache.
   function synchronize() {
     const choice = saved();
-    panel.hidden = choice !== null;
+    // An unreadable choice still shows the prompt, which then explains why it cannot be saved.
+    panel.hidden = choice === 'granted' || choice === 'denied';
     if (choice === 'granted') load();
     else stop();
   }
   addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) synchronize();
+    if (event.key !== key && event.key !== null) return;
+    // A choice another tab could save replaces this tab's failed write.
+    unsaved = false;
+    translate();
+    synchronize();
   });
   addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
@@ -136,5 +150,7 @@
   });
   // Offline visits are not queued or replayed.
   addEventListener('offline', () => { window[`ga-disable-${id}`] = true; });
+  // Retry only a request that failed. Pages opened offline are not replayed.
+  addEventListener('online', () => { if (loadFailed) load(); });
   synchronize();
 })();
