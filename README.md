@@ -13,6 +13,10 @@ Open `http://127.0.0.1:4174/`. Test at desktop and mobile widths. The language
 switch uses English and Turkish copy in `assets/app.js`; English is the source
 content in `index.html`. Update both when editing visible text.
 
+## Analytics
+
+`assets/analytics.js` loads Google Analytics 4 only after a visitor allows it, and only on `https://keyvanarasteh.github.io`. Keep every automatic event detection option and user-provided data off in the property's Google tag settings. Update `privacy/index.html` when the collected data changes.
+
 ## Publish
 
 Merge or push changes to `main`. The [Publish portfolio](.github/workflows/pages.yml)
@@ -20,7 +24,7 @@ workflow checks the source, stages only public files, and deploys the artifact
 through GitHub Pages. It can also be run manually from the Actions tab. The
 Pages source must be set to **GitHub Actions**.
 
-The public pages are `index.html`, `about/`, `projects/`, and `teaching/`.
+The public pages are `index.html`, `about/`, `projects/`, and `teaching/`, and `privacy/`.
 The Qrofessor links and the about/teaching content were checked against the
 public site and its local source. Update both English copy
 and Turkish `data-tr` attributes for text added to the subpages.
