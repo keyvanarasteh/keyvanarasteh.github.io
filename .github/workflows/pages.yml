@@ -1,7 +1,6 @@
 name: Publish portfolio
 
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -12,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages-${{ github.event.pull_request.number || 'live' }}
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
@@ -21,18 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check static files
-        run: |
-          node --check assets/app.js
-          node --check assets/analytics.js
-          test -s privacy/index.html
-          test -s index.html
-          test -s 404.html
-          test -s assets/style.css
-          test -s assets/keyvan-avatar.jpg
-          test -s assets/og.png
-          test -s about/index.html
-          test -s projects/index.html
-          test -s teaching/index.html
+        run: sh scripts/check_site.sh
       - name: Stage public files
         run: |
           mkdir -p site
@@ -44,14 +32,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/update_activity.py --json site/assets/activity.json --svg site/assets/activity.svg
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     needs: package
     runs-on: ubuntu-latest
     environment:
