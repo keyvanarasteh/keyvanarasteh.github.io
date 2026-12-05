@@ -34,3 +34,48 @@
 @media(max-width:700px){.stack-section{padding-block:70px}.stack-content{grid-template-columns:1fr}.stack-list,.stack-footprint{padding:23px}.stack-footprint strong{font-size:56px}}
 .consent{position:fixed;inset:auto 16px 16px auto;z-index:90;width:min(420px,calc(100% - 32px));padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.consent[hidden]{display:none}.consent h2{margin:0 0 6px;font-size:17px}.consent p{margin:0 0 14px;color:var(--muted);font-size:14px}.consent div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.consent button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text);cursor:pointer}.consent a{font-size:13px;text-decoration:underline}.consent-open{cursor:pointer}
 .consent [role=status]:empty{display:none}
+
+.course-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block-end: clamp(3rem, 8vw, 6rem);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scroll-margin-top: 6rem;
+}
+.course-showcase h2 {
+  margin: .65rem 0 .85rem;
+  font: 600 clamp(2.15rem, 4vw, 3.6rem)/1.05 'Space Grotesk', sans-serif;
+  letter-spacing: -.06em;
+}
+.course-showcase-copy > p:not(.section-number),
+.course-showcase-preview figcaption {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.course-showcase-facts,
+.course-showcase-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.course-showcase-facts {
+  list-style: none;
+  padding: 0;
+  margin: 1.15rem 0;
+}
+.course-showcase-facts li {
+  padding: .3rem .6rem;
+  border: 1px solid var(--line);
+  font-size: .8rem;
+}
+.course-showcase-preview { min-width: 0; margin: 0; }
+.course-showcase-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.course-showcase-preview figcaption { margin-top: .55rem; font-size: .8rem; }
+
+@media (max-width: 760px) {
+  .course-showcase { grid-template-columns: 1fr; }
+}
