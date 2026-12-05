@@ -1,15 +1,5 @@
 (() => {
   const tr = {
-    ngcLabel: "AÇIK KAYNAK DERS",
-    ngcDescription: "Bir problem tanımından akış şeması, test edilmiş bir uygulama ve incelenebilir bir kod değişikliği üretmeyi öğreten ücretsiz başlangıç dersi.",
-    ngcTeachingDescription: "Öğrenciler bir sonucu tahmin eder, mantığı adım adım izler ve Python, JavaScript veya Go ile yazdıkları çözümü ortak test örnekleriyle sınar. Etkinlikler klavyeyle kullanılabilir ve ders çevrimdışı çalışma için kurulabilir.",
-    ngcGuides: "105 mikro rehber",
-    ngcExams: "14 mini sınav",
-    ngcLanguages: "İngilizce, Türkçe ve Farsça",
-    ngcOpen: "Dersi aç",
-    ngcSource: "Kaynak kodu gör",
-    ngcHomePreview: "İlk karar önizlemesini gösteren ders ana sayfası.",
-    ngcTracePreview: "Öğrenci, geçme sınırındaki puanı akış şemasında adım adım izliyor.",
     navHome: "Ana sayfa", navWork: "Çalışmalar", navProjects: "Projeler", navTeaching: "Eğitim", navApproach: "Yaklaşım", navWriting: "Yazılar", navAbout: "Hakkımda",
     heroEyebrow: "BAĞIMSIZ GELİŞTİRİCİ · İSTANBUL", heroLine1: "Geleceği", heroLine2: "inşa ediyorum.",
     heroIntro: "Güvenlik, yapay zekâ ve kullanışlı geliştirici deneyimlerinin kesişiminde yazılımlar geliştiriyorum. Alttaki sistemden öndeki arayüze kadar her parçanın nasıl çalıştığıyla ilgileniyorum.",
